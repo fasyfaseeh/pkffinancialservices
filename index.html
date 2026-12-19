@@ -40,6 +40,19 @@
             border-radius: 0.375rem;
             padding: 0.25rem 0.5rem;
         }
+        /* All admin-only controls are HIDDEN by default for clients */
+        .admin-only {
+            display: none !important;
+        }
+        body.is-admin .admin-only {
+            display: flex !important;
+        }
+        body.is-admin .admin-only-inline {
+            display: inline-flex !important;
+        }
+        .admin-only-inline {
+            display: none !important;
+        }
         input[type=range] {
             -webkit-appearance: none;
             width: 100%;
@@ -58,15 +71,36 @@
             border: 2px solid #d4a017;
             cursor: pointer;
         }
+        #profile-viewport {
+            overflow: hidden;
+        }
+        body.is-admin #profile-viewport {
+            touch-action: none;
+            cursor: grab;
+        }
+        body.is-admin #profile-viewport:active {
+            cursor: grabbing;
+        }
+        #profile-img {
+            transform-origin: center center;
+            will-change: transform;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
+    <!-- Admin Mode Active Banner (Only visible when you unlock Admin Mode) -->
+    <div id="admin-banner" class="admin-only fixed bottom-4 right-4 z-50 bg-navy border-2 border-gold text-white px-4 py-2 rounded-full shadow-2xl items-center gap-3 text-xs font-semibold">
+        <span class="text-goldLight"><i class="fas fa-unlock-alt mr-1"></i> Admin Mode ON</span>
+        <button onclick="exitAdminMode()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-full transition">Exit</button>
+    </div>
+
     <!-- Navbar -->
-    <nav class="bg-navy text-white sticky top-0 z-50 shadow-lg border-b border-gold/30">
+    <nav class="bg-navy text-white sticky top-0 z-40 shadow-lg border-b border-gold/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <!-- Logo -->
                 <a href="#home" class="flex items-center space-x-2">
                     <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold to-yellow-600 flex items-center justify-center text-navy font-extrabold text-lg shadow">
                         PKF
@@ -81,11 +115,11 @@
                 <div class="hidden md:flex items-center space-x-5 text-sm font-medium">
                     <a href="#home" class="hover:text-goldLight transition">Home</a>
                     <a href="#intro" class="hover:text-goldLight transition" id="nav-intro">Introduction</a>
-                    <a href="#education" class="hover:text-goldLight transition" id="nav-blog">Blog</a>
-                    <a href="#services" class="hover:text-goldLight transition" id="nav-services">Services</a>
-                    <a href="#calculators" class="hover:text-goldLight transition">Calculators</a>
+                    <a href="#education" class="hover:text-goldLight transition" id="nav-blog">Client Education / Blog</a>
+                    <a href="#services" class="hover:text-goldLight transition" id="nav-services">Our Services</a>
+                    <a href="#calculators" class="hover:text-goldLight transition" id="nav-calc">Interactive Calculators</a>
                     <a href="#about" class="hover:text-goldLight transition" id="nav-about">About Us</a>
-                    <a href="#contact" class="hover:text-goldLight transition">Contact</a>
+                    <a href="#contact" class="hover:text-goldLight transition" id="nav-contact">Contact Us</a>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -97,12 +131,12 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-slate-700 px-4 pt-2 pb-4 space-y-2 text-sm">
             <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Home</a>
-            <a href="#intro" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Introduction</a>
-            <a href="#education" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Client Education / Blog</a>
-            <a href="#services" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Our Services</a>
-            <a href="#calculators" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Calculators</a>
-            <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">About Us</a>
-            <a href="#contact" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Contact</a>
+            <a href="#intro" id="mnav-intro" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Introduction</a>
+            <a href="#education" id="mnav-blog" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Client Education / Blog</a>
+            <a href="#services" id="mnav-services" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Our Services</a>
+            <a href="#calculators" id="mnav-calc" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Interactive Calculators</a>
+            <a href="#about" id="mnav-about" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">About Us</a>
+            <a href="#contact" id="mnav-contact" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Contact Us</a>
         </div>
     </nav>
 
@@ -128,23 +162,36 @@
                     </p>
                 </div>
 
-                <!-- Right Profile Photo with Add / Change / Delete Options -->
+                <!-- Right Profile Photo (Controls hidden from clients) -->
                 <div class="flex flex-col items-center">
                     <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-tr from-gold via-goldLight to-gold shadow-2xl">
-                        <img id="profile-img" src="profile.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Faseeh+Ahammed&background=0a1931&color=d4a017&size=400';" alt="Faseeh Ahammed P K" class="w-full h-full object-cover rounded-full border-4 border-navy bg-navy">
-                        <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-navy border border-gold text-goldLight px-4 py-1 rounded-full text-xs font-bold whitespace-nowrap shadow-lg">
+                        <div id="profile-viewport" class="w-full h-full rounded-full border-4 border-navy bg-navy overflow-hidden relative flex items-center justify-center">
+                            <img id="profile-img" src="profile.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Faseeh+Ahammed&background=0a1931&color=d4a017&size=400';" alt="Faseeh Ahammed P K" class="w-full h-full object-cover pointer-events-none">
+                        </div>
+                        <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-navy border border-gold text-goldLight px-4 py-1 rounded-full text-xs font-bold whitespace-nowrap shadow-lg pointer-events-none">
                             FASEEH AHAMMED P K
                         </div>
                     </div>
-                    <!-- Photo Controls -->
-                    <div class="mt-7 flex items-center gap-2">
-                        <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="uploadPhoto(event)">
-                        <button onclick="document.getElementById('photo-upload').click()" class="text-xs bg-white/15 hover:bg-white/25 border border-gold/50 text-goldLight px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
-                            <i class="fas fa-camera"></i> Add / Change Photo
-                        </button>
-                        <button onclick="deletePhoto()" class="text-xs bg-red-500/20 hover:bg-red-500/40 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
-                            <i class="fas fa-trash-alt"></i> Delete
-                        </button>
+
+                    <!-- Admin-only Photo Zoom Slider & Action Buttons -->
+                    <div class="admin-only flex-col items-center mt-6 w-56 sm:w-64">
+                        <div class="w-full flex items-center gap-2 text-xs text-goldLight">
+                            <i class="fas fa-search-minus"></i>
+                            <input type="range" id="photo-zoom-slider" min="1" max="3" step="0.05" value="1" oninput="updateZoomFromSlider(this.value)">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <div class="mt-3 flex flex-wrap justify-center items-center gap-2">
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="uploadPhoto(event)">
+                            <button onclick="document.getElementById('photo-upload').click()" class="text-xs bg-white/15 hover:bg-white/25 border border-gold/50 text-goldLight px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
+                                <i class="fas fa-camera"></i> Change Photo
+                            </button>
+                            <button onclick="resetPhotoPosition()" class="text-xs bg-white/10 hover:bg-white/20 border border-white/30 text-white px-2.5 py-1.5 rounded-full font-medium transition" title="Reset Zoom">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                            <button onclick="deletePhoto()" class="text-xs bg-red-500/20 hover:bg-red-500/40 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -159,7 +206,7 @@
                     <h2 id="intro-heading" class="text-3xl font-bold text-navy">Introduction <span class="text-royal text-xl font-medium">(മ്യൂച്വൽ ഫണ്ട് ഒരു ആമുഖം)</span></h2>
                     <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
                 </div>
-                <div class="space-x-2">
+                <div class="admin-only space-x-2">
                     <button id="edit-intro-btn" onclick="toggleEdit(['intro-heading', 'intro-content'], 'edit-intro-btn', 'save-intro-btn')" class="text-xs bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
                         <i class="fas fa-edit mr-1"></i> Edit
                     </button>
@@ -188,7 +235,7 @@
                     <h2 id="blog-heading" class="text-3xl font-bold text-navy">Client Education / Blog <span class="text-royal text-xl font-medium">(ചെറിയ അറിവുകൾ)</span></h2>
                     <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
                 </div>
-                <div class="space-x-2">
+                <div class="admin-only space-x-2">
                     <button id="edit-blog-btn" onclick="toggleEdit(['blog-heading', 'blog-grid'], 'edit-blog-btn', 'save-blog-btn')" class="text-xs bg-white hover:bg-slate-100 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
                         <i class="fas fa-edit mr-1"></i> Edit
                     </button>
@@ -236,7 +283,7 @@
                     <h2 id="services-heading" class="text-3xl font-bold text-navy">Our Services <span class="text-royal text-xl font-medium">(നൽകുന്ന സേവനങ്ങൾ)</span></h2>
                     <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
                 </div>
-                <div class="space-x-2">
+                <div class="admin-only space-x-2">
                     <button id="edit-services-btn" onclick="toggleEdit(['services-heading', 'services-grid'], 'edit-services-btn', 'save-services-btn')" class="text-xs bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
                         <i class="fas fa-edit mr-1"></i> Edit
                     </button>
@@ -285,7 +332,7 @@
                     <p id="calc-sub" class="text-slate-600 text-sm mt-1">നിങ്ങളുടെ നിക്ഷേപവും ഭാവിയിലെ വളർച്ചയും സ്വയം കണക്കുകൂട്ടി നോക്കാം</p>
                     <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
                 </div>
-                <div class="space-x-2">
+                <div class="admin-only space-x-2">
                     <button id="edit-calc-btn" onclick="toggleEdit(['calc-heading', 'calc-sub'], 'edit-calc-btn', 'save-calc-btn')" class="text-xs bg-white hover:bg-slate-100 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
                         <i class="fas fa-edit mr-1"></i> Edit
                     </button>
@@ -411,7 +458,7 @@
                     <h2 id="about-heading" class="text-3xl font-bold text-navy">About Us <span class="text-royal text-xl font-medium">(എന്നെക്കുറിച്ച്)</span></h2>
                     <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
                 </div>
-                <div class="space-x-2">
+                <div class="admin-only space-x-2">
                     <button id="edit-about-btn" onclick="toggleEdit(['about-heading', 'about-content'], 'edit-about-btn', 'save-about-btn')" class="text-xs bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
                         <i class="fas fa-edit mr-1"></i> Edit
                     </button>
@@ -435,11 +482,11 @@
         </div>
     </section>
 
-    <!-- 7. Contact Section (Updated: Removed subtitle, added 2 lines & full Edit/Save for Heading, Phone, Email) -->
+    <!-- 7. Contact Section (Clean for clients; Edit controls hidden) -->
     <section id="contact" class="py-10 bg-slate-50 border-t border-slate-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Edit / Save Controls -->
-            <div class="flex justify-end mb-2">
+            <!-- Admin-only Edit / Save Controls -->
+            <div class="admin-only justify-end mb-2">
                 <button id="edit-contact-btn" onclick="toggleContactEdit()" class="text-xs bg-white hover:bg-slate-100 text-navy px-3 py-1 rounded-lg border border-slate-300 font-medium">
                     <i class="fas fa-edit mr-1"></i> Edit
                 </button>
@@ -465,10 +512,10 @@
                 </a>
             </div>
 
-            <!-- Hidden Inline Edit Inputs (visible only in Edit mode) -->
+            <!-- Hidden Inline Edit Inputs (Admin only) -->
             <div id="contact-edit-box" class="hidden mt-5 max-w-md mx-auto bg-white p-4 rounded-xl border border-gold/60 shadow-sm text-left space-y-3 text-xs sm:text-sm">
                 <div>
-                    <label class="block font-semibold text-navy mb-1">WhatsApp / Phone Number (with country code, e.g. 919744848577):</label>
+                    <label class="block font-semibold text-navy mb-1">WhatsApp / Phone Number (e.g. 919744848577):</label>
                     <input type="text" id="input-wa-num" value="919744848577" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-royal">
                 </div>
                 <div>
@@ -496,7 +543,7 @@
                 <div class="space-y-1">
                     <div class="flex items-center flex-wrap gap-2">
                         <span><strong class="text-white">ARN-376289</strong> | Validity: <span id="arn-validity" class="text-goldLight font-medium">Valid Till: DD-MM-YYYY</span></span>
-                        <button id="edit-arn-btn" onclick="toggleEdit(['arn-validity'], 'edit-arn-btn', 'save-arn-btn')" class="text-[10px] bg-white/10 hover:bg-white/20 text-white px-2 py-0.5 rounded border border-white/20">
+                        <button id="edit-arn-btn" onclick="toggleEdit(['arn-validity'], 'edit-arn-btn', 'save-arn-btn')" class="admin-only-inline text-[10px] bg-white/10 hover:bg-white/20 text-white px-2 py-0.5 rounded border border-white/20">
                             <i class="fas fa-edit"></i> Edit
                         </button>
                         <button id="save-arn-btn" onclick="saveSection(['arn-validity'], ['pkf_arn_val'], 'edit-arn-btn', 'save-arn-btn')" class="hidden text-[10px] bg-green-600 text-white px-2 py-0.5 rounded">
@@ -511,7 +558,8 @@
                 </div>
             </div>
 
-            <div class="border-t border-slate-700 pt-4 text-center text-slate-500">
+            <!-- Triple-click copyright to unlock Admin Mode -->
+            <div onclick="handleSecretClick()" class="border-t border-slate-700 pt-4 text-center text-slate-500 select-none cursor-default">
                 &copy; 2026 PKF Financial Services | Faseeh Ahammed P K. All rights reserved.
             </div>
         </div>
@@ -519,9 +567,143 @@
 
     <!-- JavaScript -->
     <script>
+        const ADMIN_PASS = "pkf2026"; // നിങ്ങൾക്ക് ഇഷ്ടമുള്ള പാസ്‌വേഡ് ഇവിടെ മാറ്റാം
+        let secretClicks = 0;
+        let secretTimer = null;
+
+        function handleSecretClick() {
+            secretClicks++;
+            clearTimeout(secretTimer);
+            secretTimer = setTimeout(() => { secretClicks = 0; }, 1200);
+            if (secretClicks >= 3) {
+                secretClicks = 0;
+                const input = prompt("Enter Admin Password:");
+                if (input === ADMIN_PASS) {
+                    document.body.classList.add('is-admin');
+                } else if (input !== null) {
+                    alert("Incorrect password.");
+                }
+            }
+        }
+
+        function exitAdminMode() {
+            document.body.classList.remove('is-admin');
+        }
+
         const formatINR = (num) => '₹ ' + Math.round(num).toLocaleString('en-IN');
 
-        // Load Saved Content & Photo from localStorage
+        function getHeadingMenuLabel(el) {
+            const clone = el.cloneNode(true);
+            const span = clone.querySelector('span');
+            if (span) span.remove();
+            const txt = clone.textContent.trim();
+            return txt || el.textContent.trim();
+        }
+
+        function syncAllMenus() {
+            const map = [
+                { h: 'intro-heading', d: 'nav-intro', m: 'mnav-intro' },
+                { h: 'blog-heading', d: 'nav-blog', m: 'mnav-blog' },
+                { h: 'services-heading', d: 'nav-services', m: 'mnav-services' },
+                { h: 'calc-heading', d: 'nav-calc', m: 'mnav-calc' },
+                { h: 'about-heading', d: 'nav-about', m: 'mnav-about' },
+                { h: 'contact-heading', d: 'nav-contact', m: 'mnav-contact' }
+            ];
+            map.forEach(item => {
+                const headingEl = document.getElementById(item.h);
+                if (!headingEl) return;
+                const label = getHeadingMenuLabel(headingEl);
+                const dEl = document.getElementById(item.d);
+                const mEl = document.getElementById(item.m);
+                if (dEl) dEl.textContent = label;
+                if (mEl) mEl.textContent = label;
+            });
+        }
+
+        // Photo Zoom & Pan State (Only active in Admin Mode)
+        let photoScale = 1, photoX = 0, photoY = 0;
+        let isDragging = false, dragStartX = 0, dragStartY = 0;
+        let initialPinchDist = null, initialPinchScale = 1;
+
+        function applyPhotoTransform(save = true) {
+            const img = document.getElementById('profile-img');
+            img.style.transform = `translate(${photoX}px, ${photoY}px) scale(${photoScale})`;
+            document.getElementById('photo-zoom-slider').value = photoScale;
+            if (save) {
+                localStorage.setItem('pkf_photo_transform', JSON.stringify({ scale: photoScale, x: photoX, y: photoY }));
+            }
+        }
+
+        function updateZoomFromSlider(val) {
+            photoScale = parseFloat(val);
+            applyPhotoTransform(true);
+        }
+
+        function resetPhotoPosition() {
+            photoScale = 1; photoX = 0; photoY = 0;
+            applyPhotoTransform(true);
+        }
+
+        function initPhotoGestures() {
+            const vp = document.getElementById('profile-viewport');
+            vp.addEventListener('touchstart', (e) => {
+                if (!document.body.classList.contains('is-admin')) return;
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    dragStartX = e.touches[0].clientX - photoX;
+                    dragStartY = e.touches[0].clientY - photoY;
+                } else if (e.touches.length === 2) {
+                    isDragging = false;
+                    initialPinchDist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    initialPinchScale = photoScale;
+                }
+            }, { passive: false });
+
+            vp.addEventListener('touchmove', (e) => {
+                if (!document.body.classList.contains('is-admin')) return;
+                e.preventDefault();
+                if (e.touches.length === 1 && isDragging) {
+                    photoX = e.touches[0].clientX - dragStartX;
+                    photoY = e.touches[0].clientY - dragStartY;
+                    applyPhotoTransform(false);
+                } else if (e.touches.length === 2 && initialPinchDist) {
+                    const dist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    photoScale = Math.min(3, Math.max(1, initialPinchScale * (dist / initialPinchDist)));
+                    applyPhotoTransform(false);
+                }
+            }, { passive: false });
+
+            vp.addEventListener('touchend', () => {
+                if (!document.body.classList.contains('is-admin')) return;
+                isDragging = false; initialPinchDist = null;
+                applyPhotoTransform(true);
+            });
+
+            vp.addEventListener('mousedown', (e) => {
+                if (!document.body.classList.contains('is-admin')) return;
+                isDragging = true;
+                dragStartX = e.clientX - photoX;
+                dragStartY = e.clientY - photoY;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging || !document.body.classList.contains('is-admin')) return;
+                photoX = e.clientX - dragStartX;
+                photoY = e.clientY - dragStartY;
+                applyPhotoTransform(false);
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isDragging) { isDragging = false; applyPhotoTransform(true); }
+            });
+        }
+
         window.onload = function() {
             const keys = {
                 'pkf_intro_h': 'intro-heading', 'pkf_intro_c': 'intro-content',
@@ -536,8 +718,6 @@
                 const saved = localStorage.getItem(k);
                 if (saved) document.getElementById(id).innerHTML = saved;
             }
-
-            // Load Contact details
             const savedWaNum = localStorage.getItem('pkf_wa_num');
             const savedWaText = localStorage.getItem('pkf_wa_text');
             const savedEmail = localStorage.getItem('pkf_email');
@@ -554,15 +734,21 @@
                 document.getElementById('contact-email-text').innerText = savedEmail;
                 document.getElementById('input-email').value = savedEmail;
             }
-
             const savedPhoto = localStorage.getItem('pkf_profile_photo');
-            if (savedPhoto) {
-                document.getElementById('profile-img').src = savedPhoto;
+            if (savedPhoto) document.getElementById('profile-img').src = savedPhoto;
+            const savedTransform = localStorage.getItem('pkf_photo_transform');
+            if (savedTransform) {
+                try {
+                    const t = JSON.parse(savedTransform);
+                    photoScale = t.scale || 1; photoX = t.x || 0; photoY = t.y || 0;
+                    applyPhotoTransform(false);
+                } catch(e) {}
             }
+            initPhotoGestures();
+            syncAllMenus();
             calcSIP(); calcLS(); calcInf();
         };
 
-        // Contact Edit / Save
         function toggleContactEdit() {
             const heading = document.getElementById('contact-heading');
             heading.contentEditable = "true";
@@ -595,25 +781,25 @@
                 localStorage.setItem('pkf_email', email);
             }
 
+            syncAllMenus();
             document.getElementById('contact-edit-box').classList.add('hidden');
             document.getElementById('save-contact-btn').classList.add('hidden');
             document.getElementById('edit-contact-btn').classList.remove('hidden');
             alert('Contact വിവരങ്ങൾ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally)');
         }
 
-        // Photo Upload / Delete Functions
         function uploadPhoto(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
-                const imgData = e.target.result;
-                document.getElementById('profile-img').src = imgData;
+                document.getElementById('profile-img').src = e.target.result;
+                resetPhotoPosition();
                 try {
-                    localStorage.setItem('pkf_profile_photo', imgData);
-                    alert('ഫോട്ടോ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally in this browser)');
+                    localStorage.setItem('pkf_profile_photo', e.target.result);
+                    alert('ഫോട്ടോ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally)');
                 } catch (err) {
-                    alert('ഫോട്ടോ വലുപ്പക്കൂടുതൽ ഉള്ളതിനാൽ ബ്രൗസറിൽ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി ചെറിയ ഫയൽ ഉപയോഗിക്കുക.');
+                    alert('ഫോട്ടോ വലുപ്പക്കൂടുതൽ ഉണ്ട്. ചെറിയ ഫയൽ ഉപയോഗിക്കുക.');
                 }
             };
             reader.readAsDataURL(file);
@@ -622,11 +808,12 @@
         function deletePhoto() {
             if (confirm('ഫോട്ടോ ഒഴിവാക്കണോ?')) {
                 localStorage.removeItem('pkf_profile_photo');
+                localStorage.removeItem('pkf_photo_transform');
+                resetPhotoPosition();
                 document.getElementById('profile-img').src = 'https://ui-avatars.com/api/?name=Faseeh+Ahammed&background=0a1931&color=d4a017&size=400';
             }
         }
 
-        // Generic Edit & Save Functions for Heading + Content
         function toggleEdit(ids, editBtnId, saveBtnId) {
             ids.forEach(id => {
                 const el = document.getElementById(id);
@@ -644,12 +831,12 @@
                 el.classList.remove('edit-active');
                 localStorage.setItem(storageKeys[idx], el.innerHTML);
             });
+            syncAllMenus();
             document.getElementById(saveBtnId).classList.add('hidden');
             document.getElementById(editBtnId).classList.remove('hidden');
-            alert('മാറ്റങ്ങൾ ഈ ബ്രൗസറിൽ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally)');
+            alert('മാറ്റങ്ങൾ ഈ ബ്രൗസറിൽ സേവ് ചെയ്തിട്ടുണ്ട്!');
         }
 
-        // Calculator Functions
         function switchCalc(type) {
             ['sip', 'lumpsum', 'inflation'].forEach(t => {
                 document.getElementById('calc-' + t).classList.add('hidden');
