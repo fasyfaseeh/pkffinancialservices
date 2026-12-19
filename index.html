@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Malayalam -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
@@ -36,10 +36,10 @@
         .edit-active {
             outline: 2px dashed #d4a017;
             background-color: #fffbeb;
+            color: #0a1931 !important;
             border-radius: 0.375rem;
-            padding: 0.25rem;
+            padding: 0.25rem 0.5rem;
         }
-        /* Custom Range Slider */
         input[type=range] {
             -webkit-appearance: none;
             width: 100%;
@@ -62,7 +62,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-    <!-- Navbar -->
+    <!-- Navbar (Updated to match new section order) -->
     <nav class="bg-navy text-white sticky top-0 z-50 shadow-lg border-b border-gold/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
@@ -78,16 +78,14 @@
                 </a>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <div class="hidden md:flex items-center space-x-5 text-sm font-medium">
                     <a href="#home" class="hover:text-goldLight transition">Home</a>
-                    <a href="#about" class="hover:text-goldLight transition">About Us</a>
-                    <a href="#services" class="hover:text-goldLight transition">Services</a>
+                    <a href="#intro" class="hover:text-goldLight transition" id="nav-intro">Introduction</a>
+                    <a href="#education" class="hover:text-goldLight transition" id="nav-blog">Blog</a>
+                    <a href="#services" class="hover:text-goldLight transition" id="nav-services">Services</a>
                     <a href="#calculators" class="hover:text-goldLight transition">Calculators</a>
-                    <a href="#education" class="hover:text-goldLight transition">Blog</a>
+                    <a href="#about" class="hover:text-goldLight transition" id="nav-about">About Us</a>
                     <a href="#contact" class="hover:text-goldLight transition">Contact</a>
-                    <a href="https://wa.me/919744848577" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center gap-2 transition shadow">
-                        <i class="fab fa-whatsapp text-lg"></i> WhatsApp
-                    </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -98,26 +96,27 @@
         </div>
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-slate-700 px-4 pt-2 pb-4 space-y-2 text-sm">
-            <a href="#home" class="block py-2 hover:text-goldLight">Home</a>
-            <a href="#about" class="block py-2 hover:text-goldLight">About Us</a>
-            <a href="#services" class="block py-2 hover:text-goldLight">Services</a>
-            <a href="#calculators" class="block py-2 hover:text-goldLight">Calculators</a>
-            <a href="#education" class="block py-2 hover:text-goldLight">Client Education / Blog</a>
-            <a href="#contact" class="block py-2 hover:text-goldLight">Contact</a>
-            <a href="https://wa.me/919744848577" target="_blank" class="block text-center bg-green-500 text-white py-2 rounded-lg font-semibold mt-2">
-                <i class="fab fa-whatsapp mr-1"></i> Chat on WhatsApp
-            </a>
+            <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Home</a>
+            <a href="#intro" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Introduction</a>
+            <a href="#education" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Client Education / Blog</a>
+            <a href="#services" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Our Services</a>
+            <a href="#calculators" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Calculators</a>
+            <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">About Us</a>
+            <a href="#contact" onclick="this.parentElement.classList.add('hidden')" class="block py-2 hover:text-goldLight">Contact</a>
         </div>
     </nav>
 
     <!-- 1. Hero / Home Section -->
-    <section id="home" class="hero-bg text-white py-16 md:py-24 relative overflow-hidden">
+    <section id="home" class="hero-bg text-white py-14 md:py-20 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid md:grid-cols-2 gap-10 items-center">
                 <!-- Left Text -->
-                <div class="space-y-6 text-center md:text-left">
-                    <div class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-gold/50 text-goldLight text-xs sm:text-sm font-semibold tracking-wide">
-                        AMFI Registered Mutual Fund Distributor | ARN-376289
+                <div class="space-y-5 text-center md:text-left">
+                    <!-- 2 lines on mobile, 1 line on desktop -->
+                    <div class="inline-block px-4 py-2 rounded-2xl sm:rounded-full bg-white/10 border border-gold/50 text-goldLight text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="block sm:inline">AMFI Registered Mutual Fund Distributor</span>
+                        <span class="hidden sm:inline mx-1">|</span>
+                        <span class="block sm:inline text-center font-bold mt-0.5 sm:mt-0">ARN-376289</span>
                     </div>
                     <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
                         PKF FINANCIAL <span class="text-goldLight">SERVICES</span>
@@ -128,240 +127,73 @@
                     <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto md:mx-0">
                         Faseeh Ahammed P K — Mutual Fund Investments & Goal-Based Wealth Solutions. Helping you build long-term wealth with discipline and proper guidance.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
-                        <a href="https://wa.me/919744848577?text=Hello%20Faseeh,%20I%20would%20like%20to%20know%20more%20about%20Mutual%20Fund%20investments." target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-7 py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-lg transition transform hover:-translate-y-0.5">
-                            <i class="fab fa-whatsapp text-xl"></i> Contact / Chat on WhatsApp
-                        </a>
-                        <a href="#calculators" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-7 py-3.5 rounded-full font-semibold text-base flex items-center justify-center gap-2 transition">
-                            <i class="fas fa-calculator"></i> SIP Calculators
-                        </a>
-                    </div>
                 </div>
 
-                <!-- Right Profile Photo -->
-                <div class="flex justify-center">
-                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-tr from-gold via-goldLight to-gold shadow-2xl">
-                        <!-- GitHub-ൽ നിങ്ങളുടെ ഫോട്ടോ 'profile.jpg' എന്ന പേരിൽ അപ്‌ലോഡ് ചെയ്യുക -->
-                        <img src="profile.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Faseeh+Ahammed&background=0a1931&color=d4a017&size=400';" alt="Faseeh Ahammed P K" class="w-full h-full object-cover rounded-full border-4 border-navy bg-navy">
+                <!-- Right Profile Photo with Add / Change / Delete Options -->
+                <div class="flex flex-col items-center">
+                    <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-tr from-gold via-goldLight to-gold shadow-2xl">
+                        <img id="profile-img" src="profile.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Faseeh+Ahammed&background=0a1931&color=d4a017&size=400';" alt="Faseeh Ahammed P K" class="w-full h-full object-cover rounded-full border-4 border-navy bg-navy">
                         <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-navy border border-gold text-goldLight px-4 py-1 rounded-full text-xs font-bold whitespace-nowrap shadow-lg">
                             FASEEH AHAMMED P K
                         </div>
                     </div>
+                    <!-- Photo Controls -->
+                    <div class="mt-7 flex items-center gap-2">
+                        <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="uploadPhoto(event)">
+                        <button onclick="document.getElementById('photo-upload').click()" class="text-xs bg-white/15 hover:bg-white/25 border border-gold/50 text-goldLight px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
+                            <i class="fas fa-camera"></i> Add / Change Photo
+                        </button>
+                        <button onclick="deletePhoto()" class="text-xs bg-red-500/20 hover:bg-red-500/40 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. About Us Section -->
-    <section id="about" class="py-16 bg-white">
+    <!-- 2. Introduction Section (NEW - 1st after Hero) -->
+    <section id="intro" class="py-14 bg-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                <div>
+                    <h2 id="intro-heading" class="text-3xl font-bold text-navy">Introduction <span class="text-royal text-xl font-medium">(മ്യൂച്വൽ ഫണ്ട് ഒരു ആമുഖം)</span></h2>
+                    <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
+                </div>
+                <div class="space-x-2">
+                    <button id="edit-intro-btn" onclick="toggleEdit(['intro-heading', 'intro-content'], 'edit-intro-btn', 'save-intro-btn')" class="text-xs bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </button>
+                    <button id="save-intro-btn" onclick="saveSection(['intro-heading', 'intro-content'], ['pkf_intro_h', 'pkf_intro_c'], 'edit-intro-btn', 'save-intro-btn')" class="hidden text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
+                        <i class="fas fa-save mr-1"></i> Save
+                    </button>
+                </div>
+            </div>
+
+            <div id="intro-content" class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+                <p>
+                    പല നിക്ഷേപകരിൽ നിന്നും ചെറിയ തുകകൾ ശേഖരിച്ച്, അത് വിദഗ്ധരായ ഫണ്ട് മാനേജർമാരുടെ മേൽനോട്ടത്തിൽ ഓഹരികൾ (Equity), ബോണ്ടുകൾ (Debt), സ്വർണ്ണം തുടങ്ങിയ സുരക്ഷിതവും വളർച്ചാ സാധ്യതയുള്ളതുമായ മേഖലകളിൽ നിക്ഷേപിക്കുന്ന ഒരു ആധുനിക നിക്ഷേപ മാർഗ്ഗമാണ് <strong>മ്യൂച്വൽ ഫണ്ട് (Mutual Fund)</strong>.
+                </p>
+                <p>
+                    വെറും <strong>₹500</strong> മുതൽ മാസം തോറും (<strong>SIP</strong>) നിക്ഷേപം തുടങ്ങാൻ കഴിയുന്നതുകൊണ്ട് സാധാരണക്കാർക്കും പ്രൊഫഷണലുകൾക്കും ഒരുപോലെ അനുയോജ്യമാണിത്. SEBI-യുടെ കർശനമായ നിയന്ത്രണത്തിലാണ് മ്യൂച്വൽ ഫണ്ടുകൾ പ്രവർത്തിക്കുന്നത്. പണപ്പെരുപ്പത്തെ (Inflation) മറികടന്ന് ദീർഘകാലത്തേക്ക് മികച്ച സമ്പത്ത് കെട്ടിപ്പടുക്കാനും കുട്ടികളുടെ വിദ്യാഭ്യാസം, വീട്, റിട്ടയർമെന്റ് തുടങ്ങിയ ജീവിത ലക്ഷ്യങ്ങൾ എളുപ്പത്തിൽ നേടാനും മ്യൂച്വൽ ഫണ്ടുകൾ നിങ്ങളെ സഹായിക്കുന്നു.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Client Education / Blog Section (2nd after Hero) -->
+    <section id="education" class="py-14 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
                 <div>
-                    <h2 class="text-3xl font-bold text-navy">About Us <span class="text-royal text-xl font-medium">(എന്നെക്കുറിച്ച്)</span></h2>
+                    <h2 id="blog-heading" class="text-3xl font-bold text-navy">Client Education / Blog <span class="text-royal text-xl font-medium">(ചെറിയ അറിവുകൾ)</span></h2>
                     <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
                 </div>
                 <div class="space-x-2">
-                    <button id="edit-about-btn" onclick="toggleEdit('about-content', 'edit-about-btn', 'save-about-btn')" class="text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
+                    <button id="edit-blog-btn" onclick="toggleEdit(['blog-heading', 'blog-grid'], 'edit-blog-btn', 'save-blog-btn')" class="text-xs bg-white hover:bg-slate-100 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
                         <i class="fas fa-edit mr-1"></i> Edit
                     </button>
-                    <button id="save-about-btn" onclick="saveSection('about-content', 'pkf_about', 'edit-about-btn', 'save-about-btn')" class="hidden text-xs sm:text-sm bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
-                        <i class="fas fa-save mr-1"></i> Save
-                    </button>
-                </div>
-            </div>
-
-            <div id="about-content" class="space-y-6 text-slate-700 leading-relaxed">
-                <p class="text-lg">
-                    ഞാൻ <strong>Faseeh Ahammed P K</strong>, AMFI Registered Mutual Fund Distributor (<strong>ARN-376289</strong>). പ്രൊഫഷണലുകളെയും സാധാരണക്കാരെയും ലളിതമായ രീതിയിൽ ദീർഘകാല സമ്പത്ത് നിർമ്മാണത്തിലേക്ക് (Long-Term Wealth Creation) നയിക്കുക എന്നതാണ് <strong>PKF Financial Services</strong>-ന്റെ ലക്ഷ്യം.
-                </p>
-                <div class="bg-blue-50 border-l-4 border-royal p-5 rounded-r-xl">
-                    <h3 class="font-bold text-navy text-lg mb-2"><i class="fas fa-shield-alt text-gold mr-2"></i>എന്തുകൊണ്ട് ഒരു MFD-യുടെ സേവനം വേണം?</h3>
-                    <p class="text-sm sm:text-base">
-                        വിപണിയിലെ താൽക്കാലിക ചാഞ്ചാട്ടങ്ങൾ കണ്ടു ഭയന്ന് നിക്ഷേപം പിൻവലിക്കുന്നത് മൂലം നിക്ഷേപകർക്കുണ്ടാകുന്ന നഷ്ടം (<strong>Behavior Gap</strong>) ഒഴിവാക്കാൻ ഒരു AMFI രജിസ്റ്റേർഡ് മ്യൂച്വൽ ഫണ്ട് ഡിസ്ട്രിബ്യൂട്ടറുടെ (MFD) സഹായം വളരെ പ്രധാനമാണ്. കൃത്യമായ <strong>Portfolio Review</strong>, നിങ്ങളുടെ സാമ്പത്തിക ലക്ഷ്യങ്ങൾക്കനുസരിച്ചുള്ള <strong>Asset Allocation</strong>, അച്ചടക്കത്തോടെയുള്ള നിക്ഷേപം എന്നിവയിലൂടെ മികച്ച സാമ്പത്തിക ഭാവി കെട്ടിപ്പടുക്കാൻ ഞങ്ങൾ കൂടെയുണ്ട്.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Services Section -->
-    <section id="services" class="py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap justify-between items-center mb-10 gap-4">
-                <div>
-                    <h2 class="text-3xl font-bold text-navy">Our Services <span class="text-royal text-xl font-medium">(നൽകുന്ന സേവനങ്ങൾ)</span></h2>
-                    <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
-                </div>
-                <div class="space-x-2">
-                    <button id="edit-services-btn" onclick="toggleEdit('services-grid', 'edit-services-btn', 'save-services-btn')" class="text-xs sm:text-sm bg-white hover:bg-slate-100 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
-                        <i class="fas fa-edit mr-1"></i> Edit
-                    </button>
-                    <button id="save-services-btn" onclick="saveSection('services-grid', 'pkf_services', 'edit-services-btn', 'save-services-btn')" class="hidden text-xs sm:text-sm bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
-                        <i class="fas fa-save mr-1"></i> Save
-                    </button>
-                </div>
-            </div>
-
-            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-royal">
-                    <div class="w-12 h-12 bg-blue-100 text-royal rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-chart-line"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Mutual Fund Investments (SIP & Lumpsum)</h3>
-                    <p class="text-sm text-slate-600">ചെറിയ തുകകൾ കൊണ്ട് തുടങ്ങാവുന്ന SIP നിക്ഷേപങ്ങളും ഒറ്റത്തവണ നിക്ഷേപമായ Lumpsum പ്ലാനുകളും.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-gold">
-                    <div class="w-12 h-12 bg-amber-100 text-gold rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-graduation-cap"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Retirement & Children's Education Planning</h3>
-                    <p class="text-sm text-slate-600">വിശ്രമജീവിതം സുരക്ഷിതമാക്കാനും കുട്ടികളുടെ ഉന്നത വിദ്യാഭ്യാസത്തിനും വേണ്ടിയുള്ള കൃത്യമായ പ്ലാനിംഗ്.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-royal">
-                    <div class="w-12 h-12 bg-blue-100 text-royal rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-bullseye"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Goal-Based Wealth Creation</h3>
-                    <p class="text-sm text-slate-600">വീട്, യാത്ര, വിവാഹം തുടങ്ങിയ ജീവിത ലക്ഷ്യങ്ങൾക്കനുസരിച്ച് അനുയോജ്യമായ ഫണ്ടുകൾ തിരഞ്ഞെടുക്കുന്നു.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-gold">
-                    <div class="w-12 h-12 bg-amber-100 text-gold rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-balance-scale"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Portfolio Review & Rebalancing</h3>
-                    <p class="text-sm text-slate-600">നിലവിലുള്ള നിക്ഷേപങ്ങൾ കൃത്യമായി വിലയിരുത്തി ആവശ്യമായ മാറ്റങ്ങൾ (Rebalancing) നിർദ്ദേശിക്കുന്നു.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-royal">
-                    <div class="w-12 h-12 bg-blue-100 text-royal rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-hand-holding-usd"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">SWP / Regular Income Solutions</h3>
-                    <p class="text-sm text-slate-600">Systematic Withdrawal Plan (SWP) വഴി നിങ്ങളുടെ നിക്ഷേപത്തിൽ നിന്ന് മാസം തോറും സ്ഥിരവരുമാനം നേടാം.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Interactive Calculators Section -->
-    <section id="calculators" class="py-16 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <h2 class="text-3xl font-bold text-navy">Interactive Calculators</h2>
-                <p class="text-slate-600 text-sm mt-1">നിങ്ങളുടെ നിക്ഷേപവും ഭാവിയിലെ വളർച്ചയും സ്വയം കണക്കുകൂട്ടി നോക്കാം</p>
-                <div class="w-20 h-1 bg-gold mt-3 mx-auto rounded"></div>
-            </div>
-
-            <!-- Tabs -->
-            <div class="flex justify-center space-x-2 sm:space-x-4 mb-8">
-                <button onclick="switchCalc('sip')" id="tab-sip" class="px-5 py-2.5 rounded-full font-semibold text-sm bg-royal text-white shadow transition">SIP Calculator</button>
-                <button onclick="switchCalc('lumpsum')" id="tab-lumpsum" class="px-5 py-2.5 rounded-full font-semibold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Lumpsum</button>
-                <button onclick="switchCalc('inflation')" id="tab-inflation" class="px-5 py-2.5 rounded-full font-semibold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Inflation</button>
-            </div>
-
-            <!-- SIP Calculator -->
-            <div id="calc-sip" class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm grid md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Monthly Investment (₹)</span>
-                            <span class="text-royal" id="sip-amt-val">₹ 5,000</span>
-                        </div>
-                        <input type="range" id="sip-amt" min="500" max="100000" step="500" value="5000" oninput="calcSIP()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Expected Return Rate (p.a. %)</span>
-                            <span class="text-royal" id="sip-rate-val">12%</span>
-                        </div>
-                        <input type="range" id="sip-rate" min="1" max="30" step="0.5" value="12" oninput="calcSIP()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Time Period (Years)</span>
-                            <span class="text-royal" id="sip-yr-val">10 Yrs</span>
-                        </div>
-                        <input type="range" id="sip-yr" min="1" max="40" step="1" value="10" oninput="calcSIP()">
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
-                    <div class="flex justify-between text-sm"><span class="text-slate-500">Invested Amount</span><span class="font-bold text-navy" id="sip-invested">₹ 6,00,000</span></div>
-                    <div class="flex justify-between text-sm"><span class="text-slate-500">Est. Returns</span><span class="font-bold text-green-600" id="sip-returns">₹ 5,61,695</span></div>
-                    <hr>
-                    <div class="flex justify-between text-lg"><span class="font-bold text-navy">Total Value</span><span class="font-extrabold text-royal" id="sip-total">₹ 11,61,695</span></div>
-                </div>
-            </div>
-
-            <!-- Lumpsum Calculator -->
-            <div id="calc-lumpsum" class="hidden bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm grid md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Total Investment (₹)</span>
-                            <span class="text-royal" id="ls-amt-val">₹ 1,00,000</span>
-                        </div>
-                        <input type="range" id="ls-amt" min="5000" max="5000000" step="5000" value="100000" oninput="calcLS()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Expected Return Rate (p.a. %)</span>
-                            <span class="text-royal" id="ls-rate-val">12%</span>
-                        </div>
-                        <input type="range" id="ls-rate" min="1" max="30" step="0.5" value="12" oninput="calcLS()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Time Period (Years)</span>
-                            <span class="text-royal" id="ls-yr-val">10 Yrs</span>
-                        </div>
-                        <input type="range" id="ls-yr" min="1" max="40" step="1" value="10" oninput="calcLS()">
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
-                    <div class="flex justify-between text-sm"><span class="text-slate-500">Invested Amount</span><span class="font-bold text-navy" id="ls-invested">₹ 1,00,000</span></div>
-                    <div class="flex justify-between text-sm"><span class="text-slate-500">Est. Returns</span><span class="font-bold text-green-600" id="ls-returns">₹ 2,10,585</span></div>
-                    <hr>
-                    <div class="flex justify-between text-lg"><span class="font-bold text-navy">Total Value</span><span class="font-extrabold text-royal" id="ls-total">₹ 3,10,585</span></div>
-                </div>
-            </div>
-
-            <!-- Inflation Calculator -->
-            <div id="calc-inflation" class="hidden bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm grid md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Current Cost (₹)</span>
-                            <span class="text-royal" id="inf-amt-val">₹ 1,00,000</span>
-                        </div>
-                        <input type="range" id="inf-amt" min="10000" max="5000000" step="10000" value="100000" oninput="calcInf()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Rate of Inflation (p.a. %)</span>
-                            <span class="text-royal" id="inf-rate-val">6%</span>
-                        </div>
-                        <input type="range" id="inf-rate" min="1" max="15" step="0.5" value="6" oninput="calcInf()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm font-semibold mb-2">
-                            <span>Time Period (Years)</span>
-                            <span class="text-royal" id="inf-yr-val">10 Yrs</span>
-                        </div>
-                        <input type="range" id="inf-yr" min="1" max="40" step="1" value="10" oninput="calcInf()">
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
-                    <div class="flex justify-between text-sm"><span class="text-slate-500">Current Cost</span><span class="font-bold text-navy" id="inf-current">₹ 1,00,000</span></div>
-                    <div class="flex justify-between text-sm"><span class="text-slate-500">Cost Increase</span><span class="font-bold text-red-500" id="inf-diff">₹ 79,085</span></div>
-                    <hr>
-                    <div class="flex justify-between text-lg"><span class="font-bold text-navy">Future Cost</span><span class="font-extrabold text-royal" id="inf-future">₹ 1,79,085</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. Client Education / Blog Section -->
-    <section id="education" class="py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap justify-between items-center mb-10 gap-4">
-                <div>
-                    <h2 class="text-3xl font-bold text-navy">Client Education / Blog <span class="text-royal text-xl font-medium">(ചെറിയ അറിവുകൾ)</span></h2>
-                    <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
-                </div>
-                <div class="space-x-2">
-                    <button id="edit-blog-btn" onclick="toggleEdit('blog-grid', 'edit-blog-btn', 'save-blog-btn')" class="text-xs sm:text-sm bg-white hover:bg-slate-100 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
-                        <i class="fas fa-edit mr-1"></i> Edit
-                    </button>
-                    <button id="save-blog-btn" onclick="saveSection('blog-grid', 'pkf_blog', 'edit-blog-btn', 'save-blog-btn')" class="hidden text-xs sm:text-sm bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
+                    <button id="save-blog-btn" onclick="saveSection(['blog-heading', 'blog-grid'], ['pkf_blog_h', 'pkf_blog_c'], 'edit-blog-btn', 'save-blog-btn')" class="hidden text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
                         <i class="fas fa-save mr-1"></i> Save
                     </button>
                 </div>
@@ -397,90 +229,337 @@
         </div>
     </section>
 
-    <!-- 6. Contact Section -->
-    <section id="contact" class="py-16 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-navy mb-2">Contact Us</h2>
-            <p class="text-slate-600 mb-10">നിക്ഷേപവുമായി ബന്ധപ്പെട്ട സംശയങ്ങൾക്ക് നേരിട്ട് ബന്ധപ്പെടുക</p>
-            <div class="grid sm:grid-cols-3 gap-6">
-                <a href="tel:+919744848577" class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-royal transition block">
-                    <i class="fas fa-phone-alt text-3xl text-royal mb-3"></i>
-                    <h3 class="font-bold text-navy">Call Us</h3>
-                    <p class="text-slate-600 text-sm mt-1">+91 9744848577</p>
+    <!-- 4. Our Services Section (3rd after Hero) -->
+    <section id="services" class="py-14 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+                <div>
+                    <h2 id="services-heading" class="text-3xl font-bold text-navy">Our Services <span class="text-royal text-xl font-medium">(നൽകുന്ന സേവനങ്ങൾ)</span></h2>
+                    <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
+                </div>
+                <div class="space-x-2">
+                    <button id="edit-services-btn" onclick="toggleEdit(['services-heading', 'services-grid'], 'edit-services-btn', 'save-services-btn')" class="text-xs bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </button>
+                    <button id="save-services-btn" onclick="saveSection(['services-heading', 'services-grid'], ['pkf_services_h', 'pkf_services_c'], 'edit-services-btn', 'save-services-btn')" class="hidden text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
+                        <i class="fas fa-save mr-1"></i> Save
+                    </button>
+                </div>
+            </div>
+
+            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-royal">
+                    <div class="w-12 h-12 bg-blue-100 text-royal rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="font-bold text-lg text-navy mb-2">Mutual Fund Investments (SIP & Lumpsum)</h3>
+                    <p class="text-sm text-slate-600">ചെറിയ തുകകൾ കൊണ്ട് തുടങ്ങാവുന്ന SIP നിക്ഷേപങ്ങളും ഒറ്റത്തവണ നിക്ഷേപമായ Lumpsum പ്ലാനുകളും.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-gold">
+                    <div class="w-12 h-12 bg-amber-100 text-gold rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="font-bold text-lg text-navy mb-2">Retirement & Children's Education Planning</h3>
+                    <p class="text-sm text-slate-600">വിശ്രമജീവിതം സുരക്ഷിതമാക്കാനും കുട്ടികളുടെ ഉന്നത വിദ്യാഭ്യാസത്തിനും വേണ്ടിയുള്ള കൃത്യമായ പ്ലാനിംഗ്.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-royal">
+                    <div class="w-12 h-12 bg-blue-100 text-royal rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="font-bold text-lg text-navy mb-2">Goal-Based Wealth Creation</h3>
+                    <p class="text-sm text-slate-600">വീട്, യാത്ര, വിവാഹം തുടങ്ങിയ ജീവിത ലക്ഷ്യങ്ങൾക്കനുസരിച്ച് അനുയോജ്യമായ ഫണ്ടുകൾ തിരഞ്ഞെടുക്കുന്നു.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-gold">
+                    <div class="w-12 h-12 bg-amber-100 text-gold rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="font-bold text-lg text-navy mb-2">Portfolio Review & Rebalancing</h3>
+                    <p class="text-sm text-slate-600">നിലവിലുള്ള നിക്ഷേപങ്ങൾ കൃത്യമായി വിലയിരുത്തി ആവശ്യമായ മാറ്റങ്ങൾ (Rebalancing) നിർദ്ദേശിക്കുന്നു.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-royal">
+                    <div class="w-12 h-12 bg-blue-100 text-royal rounded-lg flex items-center justify-center text-xl mb-4"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3 class="font-bold text-lg text-navy mb-2">SWP / Regular Income Solutions</h3>
+                    <p class="text-sm text-slate-600">Systematic Withdrawal Plan (SWP) വഴി നിങ്ങളുടെ നിക്ഷേപത്തിൽ നിന്ന് മാസം തോറും സ്ഥിരവരുമാനം നേടാം.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Calculators Section (4th after Hero) -->
+    <section id="calculators" class="py-14 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+                <div>
+                    <h2 id="calc-heading" class="text-3xl font-bold text-navy">Interactive Calculators</h2>
+                    <p id="calc-sub" class="text-slate-600 text-sm mt-1">നിങ്ങളുടെ നിക്ഷേപവും ഭാവിയിലെ വളർച്ചയും സ്വയം കണക്കുകൂട്ടി നോക്കാം</p>
+                    <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
+                </div>
+                <div class="space-x-2">
+                    <button id="edit-calc-btn" onclick="toggleEdit(['calc-heading', 'calc-sub'], 'edit-calc-btn', 'save-calc-btn')" class="text-xs bg-white hover:bg-slate-100 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </button>
+                    <button id="save-calc-btn" onclick="saveSection(['calc-heading', 'calc-sub'], ['pkf_calc_h', 'pkf_calc_s'], 'edit-calc-btn', 'save-calc-btn')" class="hidden text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
+                        <i class="fas fa-save mr-1"></i> Save
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center space-x-2 sm:space-x-4 mb-6">
+                <button onclick="switchCalc('sip')" id="tab-sip" class="px-5 py-2 rounded-full font-semibold text-sm bg-royal text-white shadow transition">SIP Calculator</button>
+                <button onclick="switchCalc('lumpsum')" id="tab-lumpsum" class="px-5 py-2 rounded-full font-semibold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Lumpsum</button>
+                <button onclick="switchCalc('inflation')" id="tab-inflation" class="px-5 py-2 rounded-full font-semibold text-sm bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Inflation</button>
+            </div>
+
+            <!-- SIP Calculator -->
+            <div id="calc-sip" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Monthly Investment (₹)</span>
+                            <span class="text-royal" id="sip-amt-val">₹ 5,000</span>
+                        </div>
+                        <input type="range" id="sip-amt" min="500" max="100000" step="500" value="5000" oninput="calcSIP()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Expected Return Rate (p.a. %)</span>
+                            <span class="text-royal" id="sip-rate-val">12%</span>
+                        </div>
+                        <input type="range" id="sip-rate" min="1" max="30" step="0.5" value="12" oninput="calcSIP()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Time Period (Years)</span>
+                            <span class="text-royal" id="sip-yr-val">10 Yrs</span>
+                        </div>
+                        <input type="range" id="sip-yr" min="1" max="40" step="1" value="10" oninput="calcSIP()">
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Invested Amount</span><span class="font-bold text-navy" id="sip-invested">₹ 6,00,000</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Est. Returns</span><span class="font-bold text-green-600" id="sip-returns">₹ 5,61,695</span></div>
+                    <hr>
+                    <div class="flex justify-between text-lg"><span class="font-bold text-navy">Total Value</span><span class="font-extrabold text-royal" id="sip-total">₹ 11,61,695</span></div>
+                </div>
+            </div>
+
+            <!-- Lumpsum Calculator -->
+            <div id="calc-lumpsum" class="hidden bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Total Investment (₹)</span>
+                            <span class="text-royal" id="ls-amt-val">₹ 1,00,000</span>
+                        </div>
+                        <input type="range" id="ls-amt" min="5000" max="5000000" step="5000" value="100000" oninput="calcLS()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Expected Return Rate (p.a. %)</span>
+                            <span class="text-royal" id="ls-rate-val">12%</span>
+                        </div>
+                        <input type="range" id="ls-rate" min="1" max="30" step="0.5" value="12" oninput="calcLS()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Time Period (Years)</span>
+                            <span class="text-royal" id="ls-yr-val">10 Yrs</span>
+                        </div>
+                        <input type="range" id="ls-yr" min="1" max="40" step="1" value="10" oninput="calcLS()">
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Invested Amount</span><span class="font-bold text-navy" id="ls-invested">₹ 1,00,000</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Est. Returns</span><span class="font-bold text-green-600" id="ls-returns">₹ 2,10,585</span></div>
+                    <hr>
+                    <div class="flex justify-between text-lg"><span class="font-bold text-navy">Total Value</span><span class="font-extrabold text-royal" id="ls-total">₹ 3,10,585</span></div>
+                </div>
+            </div>
+
+            <!-- Inflation Calculator -->
+            <div id="calc-inflation" class="hidden bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Current Cost (₹)</span>
+                            <span class="text-royal" id="inf-amt-val">₹ 1,00,000</span>
+                        </div>
+                        <input type="range" id="inf-amt" min="10000" max="5000000" step="10000" value="100000" oninput="calcInf()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Rate of Inflation (p.a. %)</span>
+                            <span class="text-royal" id="inf-rate-val">6%</span>
+                        </div>
+                        <input type="range" id="inf-rate" min="1" max="15" step="0.5" value="6" oninput="calcInf()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span>Time Period (Years)</span>
+                            <span class="text-royal" id="inf-yr-val">10 Yrs</span>
+                        </div>
+                        <input type="range" id="inf-yr" min="1" max="40" step="1" value="10" oninput="calcInf()">
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Current Cost</span><span class="font-bold text-navy" id="inf-current">₹ 1,00,000</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Cost Increase</span><span class="font-bold text-red-500" id="inf-diff">₹ 79,085</span></div>
+                    <hr>
+                    <div class="flex justify-between text-lg"><span class="font-bold text-navy">Future Cost</span><span class="font-extrabold text-royal" id="inf-future">₹ 1,79,085</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. About Us Section (Moved right above Contact/Footer) -->
+    <section id="about" class="py-14 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                <div>
+                    <h2 id="about-heading" class="text-3xl font-bold text-navy">About Us <span class="text-royal text-xl font-medium">(എന്നെക്കുറിച്ച്)</span></h2>
+                    <div class="w-20 h-1 bg-gold mt-2 rounded"></div>
+                </div>
+                <div class="space-x-2">
+                    <button id="edit-about-btn" onclick="toggleEdit(['about-heading', 'about-content'], 'edit-about-btn', 'save-about-btn')" class="text-xs bg-slate-100 hover:bg-slate-200 text-navy px-3 py-1.5 rounded-lg border border-slate-300 font-medium">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </button>
+                    <button id="save-about-btn" onclick="saveSection(['about-heading', 'about-content'], ['pkf_about_h', 'pkf_about_c'], 'edit-about-btn', 'save-about-btn')" class="hidden text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg font-medium">
+                        <i class="fas fa-save mr-1"></i> Save
+                    </button>
+                </div>
+            </div>
+
+            <div id="about-content" class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                <p>
+                    ഞാൻ <strong>Faseeh Ahammed P K</strong>, AMFI Registered Mutual Fund Distributor (<strong>ARN-376289</strong>). പ്രൊഫഷണലുകളെയും സാധാരണക്കാരെയും ലളിതമായ രീതിയിൽ ദീർഘകാല സമ്പത്ത് നിർമ്മാണത്തിലേക്ക് (Long-Term Wealth Creation) നയിക്കുക എന്നതാണ് <strong>PKF Financial Services</strong>-ന്റെ ലക്ഷ്യം.
+                </p>
+                <div class="bg-blue-50 border-l-4 border-royal p-4 rounded-r-xl">
+                    <h3 class="font-bold text-navy text-base mb-1"><i class="fas fa-shield-alt text-gold mr-2"></i>എന്തുകൊണ്ട് ഒരു MFD-യുടെ സേവനം വേണം?</h3>
+                    <p class="text-sm">
+                        വിപണിയിലെ താൽക്കാലിക ചാഞ്ചാട്ടങ്ങൾ കണ്ടു ഭയന്ന് നിക്ഷേപം പിൻവലിക്കുന്നത് മൂലം നിക്ഷേപകർക്കുണ്ടാകുന്ന നഷ്ടം (<strong>Behavior Gap</strong>) ഒഴിവാക്കാൻ ഒരു AMFI രജിസ്റ്റേർഡ് മ്യൂച്വൽ ഫണ്ട് ഡിസ്ട്രിബ്യൂട്ടറുടെ (MFD) സഹായം വളരെ പ്രധാനമാണ്. കൃത്യമായ <strong>Portfolio Review</strong>, നിങ്ങളുടെ സാമ്പത്തിക ലക്ഷ്യങ്ങൾക്കനുസരിച്ചുള്ള <strong>Asset Allocation</strong> എന്നിവയിലൂടെ മികച്ച സാമ്പത്തിക ഭാവി കെട്ടിപ്പടുക്കാൻ ഞങ്ങൾ കൂടെയുണ്ട്.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contact Section (Compact WhatsApp & Email Only) -->
+    <section id="contact" class="py-10 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold text-navy mb-2">Contact Us</h2>
+            <p class="text-slate-600 text-xs sm:text-sm mb-5">നിക്ഷേപവുമായി ബന്ധപ്പെട്ട സംശയങ്ങൾക്ക് ബന്ധപ്പെടുക</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="https://wa.me/919744848577" target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
+                    <i class="fab fa-whatsapp text-base"></i> WhatsApp
                 </a>
-                <a href="https://wa.me/919744848577" target="_blank" class="p-6 rounded-xl bg-green-50 border border-green-200 hover:border-green-500 transition block">
-                    <i class="fab fa-whatsapp text-3xl text-green-600 mb-3"></i>
-                    <h3 class="font-bold text-navy">WhatsApp</h3>
-                    <p class="text-slate-600 text-sm mt-1">Chat Directly</p>
-                </a>
-                <a href="mailto:faseehpkkmp@gmail.com" class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-gold transition block">
-                    <i class="fas fa-envelope text-3xl text-gold mb-3"></i>
-                    <h3 class="font-bold text-navy">Email</h3>
-                    <p class="text-slate-600 text-sm mt-1">faseehpkkmp@gmail.com</p>
+                <a href="mailto:faseehpkkmp@gmail.com" class="inline-flex items-center gap-2 bg-navy hover:bg-royal text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
+                    <i class="fas fa-envelope text-base"></i> faseehpkkmp@gmail.com
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 7. Footer & AMFI / SEBI Mandatory Disclosures -->
-    <footer class="bg-navy text-slate-300 text-xs sm:text-sm py-12 border-t-4 border-gold">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white/5 border border-white/10 p-5 rounded-xl text-center">
-                <p class="font-bold text-goldLight text-sm sm:text-base">
+    <!-- 8. Footer & Compact AMFI / SEBI Mandatory Disclosures -->
+    <footer class="bg-navy text-slate-300 text-[11px] sm:text-xs py-8 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="bg-white/5 border border-white/10 p-3 rounded-lg text-center">
+                <p class="font-semibold text-goldLight">
                     "Mutual Fund investments are subject to market risks, read all scheme related documents carefully."
                 </p>
             </div>
-            <div class="grid md:grid-cols-2 gap-6 text-slate-400">
-                <div class="space-y-2">
-                    <p><strong class="text-white">ARN Details:</strong> AMFI Registered Mutual Fund Distributor | <strong>ARN-376289</strong></p>
-                    <p><strong class="text-white">ARN Validity:</strong> Valid Till (നിങ്ങളുടെ ARN വാലിഡിറ്റി തീയതി ഇവിടെ ചേർക്കുക)</p>
-                    <p><strong class="text-white">Commission Disclosure:</strong> We are an AMFI Registered Mutual Fund Distributor and receive trail commission from Asset Management Companies (AMCs) for the investments routed through us. The commission structure is disclosed as per SEBI guidelines.</p>
+            
+            <div class="grid md:grid-cols-2 gap-4 text-slate-400 leading-relaxed">
+                <div class="space-y-1">
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span><strong class="text-white">ARN-376289</strong> | Validity: <span id="arn-validity" class="text-goldLight font-medium">Valid Till: DD-MM-YYYY</span></span>
+                        <button id="edit-arn-btn" onclick="toggleEdit(['arn-validity'], 'edit-arn-btn', 'save-arn-btn')" class="text-[10px] bg-white/10 hover:bg-white/20 text-white px-2 py-0.5 rounded border border-white/20">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button id="save-arn-btn" onclick="saveSection(['arn-validity'], ['pkf_arn_val'], 'edit-arn-btn', 'save-arn-btn')" class="hidden text-[10px] bg-green-600 text-white px-2 py-0.5 rounded">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                    <p><strong class="text-white">Commission Disclosure:</strong> We receive trail commission from AMCs for mutual fund investments routed through us, as per SEBI guidelines.</p>
                 </div>
-                <div class="space-y-2">
-                    <p><strong class="text-white">Grievance Redressal / Investor Complaints:</strong></p>
-                    <p>For any complaints, contact us at <a href="mailto:faseehpkkmp@gmail.com" class="text-goldLight underline">faseehpkkmp@gmail.com</a> or call +91 9744848577.</p>
-                    <p>SEBI SCORES Portal: <a href="https://scores.sebi.gov.in/" target="_blank" class="text-goldLight underline">scores.sebi.gov.in</a> | AMFI: <a href="https://www.amfiindia.com/" target="_blank" class="text-goldLight underline">amfiindia.com</a></p>
+                <div class="space-y-1 md:text-right">
+                    <p><strong class="text-white">Grievance Redressal:</strong> <a href="mailto:faseehpkkmp@gmail.com" class="text-goldLight underline">faseehpkkmp@gmail.com</a> | +91 9744848577</p>
+                    <p>SEBI SCORES: <a href="https://scores.sebi.gov.in/" target="_blank" class="text-goldLight underline">scores.sebi.gov.in</a> | AMFI: <a href="https://www.amfiindia.com/" target="_blank" class="text-goldLight underline">amfiindia.com</a></p>
                 </div>
             </div>
-            <div class="border-t border-slate-700 pt-6 text-center text-slate-500">
+
+            <div class="border-t border-slate-700 pt-4 text-center text-slate-500">
                 &copy; 2026 PKF Financial Services | Faseeh Ahammed P K. All rights reserved.
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript for Calculators & Edit/Save -->
+    <!-- JavaScript -->
     <script>
-        // Format Currency (INR)
         const formatINR = (num) => '₹ ' + Math.round(num).toLocaleString('en-IN');
 
-        // Load Saved Content from localStorage
+        // Load Saved Content & Photo from localStorage
         window.onload = function() {
-            if(localStorage.getItem('pkf_about')) document.getElementById('about-content').innerHTML = localStorage.getItem('pkf_about');
-            if(localStorage.getItem('pkf_services')) document.getElementById('services-grid').innerHTML = localStorage.getItem('pkf_services');
-            if(localStorage.getItem('pkf_blog')) document.getElementById('blog-grid').innerHTML = localStorage.getItem('pkf_blog');
+            const keys = {
+                'pkf_intro_h': 'intro-heading', 'pkf_intro_c': 'intro-content',
+                'pkf_blog_h': 'blog-heading', 'pkf_blog_c': 'blog-grid',
+                'pkf_services_h': 'services-heading', 'pkf_services_c': 'services-grid',
+                'pkf_calc_h': 'calc-heading', 'pkf_calc_s': 'calc-sub',
+                'pkf_about_h': 'about-heading', 'pkf_about_c': 'about-content',
+                'pkf_arn_val': 'arn-validity'
+            };
+            for (const [k, id] of Object.entries(keys)) {
+                const saved = localStorage.getItem(k);
+                if (saved) document.getElementById(id).innerHTML = saved;
+            }
+            const savedPhoto = localStorage.getItem('pkf_profile_photo');
+            if (savedPhoto) {
+                document.getElementById('profile-img').src = savedPhoto;
+            }
             calcSIP(); calcLS(); calcInf();
         };
 
-        // Edit & Save Functions
-        function toggleEdit(contentId, editBtnId, saveBtnId) {
-            const el = document.getElementById(contentId);
-            el.contentEditable = "true";
-            el.classList.add('edit-active');
+        // Photo Upload / Delete Functions
+        function uploadPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgData = e.target.result;
+                document.getElementById('profile-img').src = imgData;
+                try {
+                    localStorage.setItem('pkf_profile_photo', imgData);
+                    alert('ഫോട്ടോ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally in this browser)');
+                } catch (err) {
+                    alert('ഫോട്ടോ വലുപ്പക്കൂടുതൽ ഉള്ളതിനാൽ ബ്രൗസറിൽ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി ചെറിയ ഫയൽ ഉപയോഗിക്കുക.');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deletePhoto() {
+            if (confirm('ഫോട്ടോ ഒഴിവാക്കണോ?')) {
+                localStorage.removeItem('pkf_profile_photo');
+                document.getElementById('profile-img').src = 'https://ui-avatars.com/api/?name=Faseeh+Ahammed&background=0a1931&color=d4a017&size=400';
+            }
+        }
+
+        // Generic Edit & Save Functions for Heading + Content
+        function toggleEdit(ids, editBtnId, saveBtnId) {
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                el.contentEditable = "true";
+                el.classList.add('edit-active');
+            });
             document.getElementById(editBtnId).classList.add('hidden');
             document.getElementById(saveBtnId).classList.remove('hidden');
         }
 
-        function saveSection(contentId, storageKey, editBtnId, saveBtnId) {
-            const el = document.getElementById(contentId);
-            el.contentEditable = "false";
-            el.classList.remove('edit-active');
-            localStorage.setItem(storageKey, el.innerHTML);
+        function saveSection(ids, storageKeys, editBtnId, saveBtnId) {
+            ids.forEach((id, idx) => {
+                const el = document.getElementById(id);
+                el.contentEditable = "false";
+                el.classList.remove('edit-active');
+                localStorage.setItem(storageKeys[idx], el.innerHTML);
+            });
             document.getElementById(saveBtnId).classList.add('hidden');
             document.getElementById(editBtnId).classList.remove('hidden');
             alert('മാറ്റങ്ങൾ ഈ ബ്രൗസറിൽ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally)');
         }
 
-        // Switch Calculator Tabs
+        // Calculator Functions
         function switchCalc(type) {
             ['sip', 'lumpsum', 'inflation'].forEach(t => {
                 document.getElementById('calc-' + t).classList.add('hidden');
@@ -494,7 +573,6 @@
             activeBtn.classList.remove('bg-slate-200', 'text-slate-700');
         }
 
-        // SIP Calculation
         function calcSIP() {
             const P = +document.getElementById('sip-amt').value;
             const r = +document.getElementById('sip-rate').value / 12 / 100;
@@ -509,7 +587,6 @@
             document.getElementById('sip-total').innerText = formatINR(total);
         }
 
-        // Lumpsum Calculation
         function calcLS() {
             const P = +document.getElementById('ls-amt').value;
             const r = +document.getElementById('ls-rate').value / 100;
@@ -523,7 +600,6 @@
             document.getElementById('ls-total').innerText = formatINR(total);
         }
 
-        // Inflation Calculation
         function calcInf() {
             const P = +document.getElementById('inf-amt').value;
             const r = +document.getElementById('inf-rate').value / 100;
