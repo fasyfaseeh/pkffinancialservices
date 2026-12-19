@@ -62,7 +62,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-    <!-- Navbar (Updated to match new section order) -->
+    <!-- Navbar -->
     <nav class="bg-navy text-white sticky top-0 z-50 shadow-lg border-b border-gold/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
@@ -112,7 +112,6 @@
             <div class="grid md:grid-cols-2 gap-10 items-center">
                 <!-- Left Text -->
                 <div class="space-y-5 text-center md:text-left">
-                    <!-- 2 lines on mobile, 1 line on desktop -->
                     <div class="inline-block px-4 py-2 rounded-2xl sm:rounded-full bg-white/10 border border-gold/50 text-goldLight text-xs sm:text-sm font-semibold tracking-wide">
                         <span class="block sm:inline">AMFI Registered Mutual Fund Distributor</span>
                         <span class="hidden sm:inline mx-1">|</span>
@@ -152,7 +151,7 @@
         </div>
     </section>
 
-    <!-- 2. Introduction Section (NEW - 1st after Hero) -->
+    <!-- 2. Introduction Section -->
     <section id="intro" class="py-14 bg-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
@@ -181,7 +180,7 @@
         </div>
     </section>
 
-    <!-- 3. Client Education / Blog Section (2nd after Hero) -->
+    <!-- 3. Client Education / Blog Section -->
     <section id="education" class="py-14 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
@@ -229,7 +228,7 @@
         </div>
     </section>
 
-    <!-- 4. Our Services Section (3rd after Hero) -->
+    <!-- 4. Our Services Section -->
     <section id="services" class="py-14 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
@@ -277,7 +276,7 @@
         </div>
     </section>
 
-    <!-- 5. Interactive Calculators Section (4th after Hero) -->
+    <!-- 5. Interactive Calculators Section -->
     <section id="calculators" class="py-14 bg-slate-50">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
@@ -404,7 +403,7 @@
         </div>
     </section>
 
-    <!-- 6. About Us Section (Moved right above Contact/Footer) -->
+    <!-- 6. About Us Section -->
     <section id="about" class="py-14 bg-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
@@ -436,18 +435,50 @@
         </div>
     </section>
 
-    <!-- 7. Contact Section (Compact WhatsApp & Email Only) -->
+    <!-- 7. Contact Section (Updated: Removed subtitle, added 2 lines & full Edit/Save for Heading, Phone, Email) -->
     <section id="contact" class="py-10 bg-slate-50 border-t border-slate-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl font-bold text-navy mb-2">Contact Us</h2>
-            <p class="text-slate-600 text-xs sm:text-sm mb-5">നിക്ഷേപവുമായി ബന്ധപ്പെട്ട സംശയങ്ങൾക്ക് ബന്ധപ്പെടുക</p>
+            <!-- Edit / Save Controls -->
+            <div class="flex justify-end mb-2">
+                <button id="edit-contact-btn" onclick="toggleContactEdit()" class="text-xs bg-white hover:bg-slate-100 text-navy px-3 py-1 rounded-lg border border-slate-300 font-medium">
+                    <i class="fas fa-edit mr-1"></i> Edit
+                </button>
+                <button id="save-contact-btn" onclick="saveContactEdit()" class="hidden text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-lg font-medium">
+                    <i class="fas fa-save mr-1"></i> Save
+                </button>
+            </div>
+
+            <h2 id="contact-heading" class="text-2xl font-bold text-navy">Contact Us</h2>
+            <!-- 2 Lines below Contact Us -->
+            <div class="flex flex-col items-center gap-1 mt-2 mb-6">
+                <div class="w-24 h-0.5 bg-gold rounded"></div>
+                <div class="w-14 h-0.5 bg-royal rounded"></div>
+            </div>
+
+            <!-- Buttons -->
             <div class="flex flex-wrap justify-center gap-3">
-                <a href="https://wa.me/919744848577" target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
-                    <i class="fab fa-whatsapp text-base"></i> WhatsApp
+                <a id="contact-wa-link" href="https://wa.me/919744848577" target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
+                    <i class="fab fa-whatsapp text-base"></i> <span id="contact-wa-text">WhatsApp</span>
                 </a>
-                <a href="mailto:faseehpkkmp@gmail.com" class="inline-flex items-center gap-2 bg-navy hover:bg-royal text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
-                    <i class="fas fa-envelope text-base"></i> faseehpkkmp@gmail.com
+                <a id="contact-email-link" href="mailto:faseehpkkmp@gmail.com" class="inline-flex items-center gap-2 bg-navy hover:bg-royal text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
+                    <i class="fas fa-envelope text-base"></i> <span id="contact-email-text">faseehpkkmp@gmail.com</span>
                 </a>
+            </div>
+
+            <!-- Hidden Inline Edit Inputs (visible only in Edit mode) -->
+            <div id="contact-edit-box" class="hidden mt-5 max-w-md mx-auto bg-white p-4 rounded-xl border border-gold/60 shadow-sm text-left space-y-3 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-semibold text-navy mb-1">WhatsApp / Phone Number (with country code, e.g. 919744848577):</label>
+                    <input type="text" id="input-wa-num" value="919744848577" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-royal">
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy mb-1">WhatsApp Button Text:</label>
+                    <input type="text" id="input-wa-text" value="WhatsApp" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-royal">
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy mb-1">Email ID:</label>
+                    <input type="email" id="input-email" value="faseehpkkmp@gmail.com" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-royal">
+                </div>
             </div>
         </div>
     </section>
@@ -498,18 +529,77 @@
                 'pkf_services_h': 'services-heading', 'pkf_services_c': 'services-grid',
                 'pkf_calc_h': 'calc-heading', 'pkf_calc_s': 'calc-sub',
                 'pkf_about_h': 'about-heading', 'pkf_about_c': 'about-content',
+                'pkf_contact_h': 'contact-heading',
                 'pkf_arn_val': 'arn-validity'
             };
             for (const [k, id] of Object.entries(keys)) {
                 const saved = localStorage.getItem(k);
                 if (saved) document.getElementById(id).innerHTML = saved;
             }
+
+            // Load Contact details
+            const savedWaNum = localStorage.getItem('pkf_wa_num');
+            const savedWaText = localStorage.getItem('pkf_wa_text');
+            const savedEmail = localStorage.getItem('pkf_email');
+            if (savedWaNum) {
+                document.getElementById('contact-wa-link').href = 'https://wa.me/' + savedWaNum.replace(/\D/g, '');
+                document.getElementById('input-wa-num').value = savedWaNum;
+            }
+            if (savedWaText) {
+                document.getElementById('contact-wa-text').innerText = savedWaText;
+                document.getElementById('input-wa-text').value = savedWaText;
+            }
+            if (savedEmail) {
+                document.getElementById('contact-email-link').href = 'mailto:' + savedEmail;
+                document.getElementById('contact-email-text').innerText = savedEmail;
+                document.getElementById('input-email').value = savedEmail;
+            }
+
             const savedPhoto = localStorage.getItem('pkf_profile_photo');
             if (savedPhoto) {
                 document.getElementById('profile-img').src = savedPhoto;
             }
             calcSIP(); calcLS(); calcInf();
         };
+
+        // Contact Edit / Save
+        function toggleContactEdit() {
+            const heading = document.getElementById('contact-heading');
+            heading.contentEditable = "true";
+            heading.classList.add('edit-active');
+            document.getElementById('contact-edit-box').classList.remove('hidden');
+            document.getElementById('edit-contact-btn').classList.add('hidden');
+            document.getElementById('save-contact-btn').classList.remove('hidden');
+        }
+
+        function saveContactEdit() {
+            const heading = document.getElementById('contact-heading');
+            heading.contentEditable = "false";
+            heading.classList.remove('edit-active');
+            localStorage.setItem('pkf_contact_h', heading.innerHTML);
+
+            const waNum = document.getElementById('input-wa-num').value.trim();
+            const waText = document.getElementById('input-wa-text').value.trim() || 'WhatsApp';
+            const email = document.getElementById('input-email').value.trim();
+
+            if (waNum) {
+                document.getElementById('contact-wa-link').href = 'https://wa.me/' + waNum.replace(/\D/g, '');
+                localStorage.setItem('pkf_wa_num', waNum);
+            }
+            document.getElementById('contact-wa-text').innerText = waText;
+            localStorage.setItem('pkf_wa_text', waText);
+
+            if (email) {
+                document.getElementById('contact-email-link').href = 'mailto:' + email;
+                document.getElementById('contact-email-text').innerText = email;
+                localStorage.setItem('pkf_email', email);
+            }
+
+            document.getElementById('contact-edit-box').classList.add('hidden');
+            document.getElementById('save-contact-btn').classList.add('hidden');
+            document.getElementById('edit-contact-btn').classList.remove('hidden');
+            alert('Contact വിവരങ്ങൾ സേവ് ചെയ്തിട്ടുണ്ട്! (Saved locally)');
+        }
 
         // Photo Upload / Delete Functions
         function uploadPhoto(event) {
